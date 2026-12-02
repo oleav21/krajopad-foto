@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galerie | Krajopád</title>
+<link rel="icon" href="https://www.krajopad.cz/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*:before,*:after{box-sizing:border-box}
+body{margin:0;background:#1a1a1a;color:#1a1a1a;font-family:Merriweather,Georgia,serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:#007acc;text-decoration:none}
+a:hover{color:#686868}
+.site{background:#fff;max-width:1320px;margin:21px auto;min-height:calc(100vh - 42px)}
+.site-inner{padding:0 4.5455%}
+.sans,.site-title,.main-navigation,h1,h2,.card,.crumbs,.lb-meta,.site-footer{font-family:Montserrat,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.site-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:3.5em 0 2.25em;gap:1em 2em}
+.site-title{font-size:1.75rem;font-weight:700;line-height:1.25;margin:0}
+.site-title a{color:#1a1a1a}
+.site-description{color:#686868;font-size:.8125rem;margin:.4em 0 0}
+.main-navigation ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 1.6em}
+.main-navigation a{display:block;color:#1a1a1a;font-size:1.0625rem;padding:.6em 0}
+.main-navigation a:hover,.main-navigation a.current{color:#007acc}
+.page-header{border-top:4px solid #1a1a1a;padding-top:1.75em;margin:0 0 2.5em}
+h1{font-size:2.2rem;line-height:1.2;margin:0}
+.lead{color:#686868;font-size:.95rem;margin:.6em 0 0}
+.crumbs{font-size:.8125rem;text-transform:uppercase;letter-spacing:.05em;color:#686868;margin-bottom:.5em}
+.crumbs a{color:#686868;text-decoration:underline}
+h2{font-size:1rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-top:1px solid #d1d1d1;padding-top:1.2em;margin:2.5em 0 1.2em}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.6em}
+.card{display:block;color:#1a1a1a}
+.card .img{display:block;aspect-ratio:4/3;background:#eee;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.card:hover img{transform:scale(1.04)}
+.card .name{display:block;font-weight:700;font-size:1.05rem;margin-top:.6em}
+.card .n{color:#686868;font-size:.8125rem}
+.card:hover .name{color:#007acc}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px;margin-bottom:3.5em}
+.grid a{display:block;aspect-ratio:1;background:#eee;overflow:hidden;position:relative}
+.grid img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .2s}
+.grid a:hover img{opacity:.85}
+.groups h3{font-family:Montserrat,sans-serif;font-size:.95rem;margin:2em 0 .8em}
+.groups h3 small{color:#686868;font-weight:400}
+.groups h3 a{color:#1a1a1a}
+.groups h3 a:hover{color:#007acc}
+.site-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5em 2em;color:#686868;font-size:.8125rem;padding:2.5em 0 3.5em;border-top:1px solid #d1d1d1;margin-top:3em}
+.site-footer a{color:#686868}
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(10,10,10,.95);z-index:100;display:none;flex-direction:column}
+.lb.open{display:flex}
+.lb-stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:1em 4em;position:relative}
+.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 4px 30px rgba(0,0,0,.5)}
+.lb-meta{color:#ddd;padding:.8em 1.5em 1.4em;text-align:center;font-size:.875rem;line-height:1.5}
+.lb-meta .cap{font-family:Merriweather,serif;font-size:1rem;color:#fff;display:block;margin-bottom:.3em}
+.lb-meta a{color:#7cc4ff}
+.lb-meta .cnt{color:#999;margin-left:.6em}
+.lb button{position:absolute;background:none;border:0;color:#fff;font-size:2.4rem;cursor:pointer;padding:.3em .5em;opacity:.7;font-family:Montserrat,sans-serif;line-height:1}
+.lb button:hover{opacity:1}
+.lb .prev{left:.2em;top:50%;transform:translateY(-50%)}
+.lb .next{right:.2em;top:50%;transform:translateY(-50%)}
+.lb .close{right:.3em;top:.2em;font-size:2rem;z-index:2}
+@media (max-width:600px){
+  .site{margin:0}
+  .site-header{padding:2em 0 1.5em}
+  h1{font-size:1.6rem}
+  .cards{grid-template-columns:repeat(2,1fr);gap:1em}
+  .grid{grid-template-columns:repeat(3,1fr);gap:3px}
+  .lb-stage{padding:.5em}
+  .lb .prev,.lb .next{top:auto;bottom:-.2em;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="site"><div class="site-inner">
+<header class="site-header">
+  <div>
+    <p class="site-title"><a href="https://www.krajopad.cz/">Krajopád</a></p>
+    <p class="site-description">Deníky a fotky z cest až na krajopád s batohem na zádech.</p>
+  </div>
+  <nav class="main-navigation"><ul>
+    <li><a href="https://www.krajopad.cz/">Domů</a></li>
+    <li><a href="./" class="current">Galerie</a></li>
+    <li><a href="https://www.krajopad.cz/search/label/maily%20z%20cest">Maily z cest</a></li>
+    <li><a href="https://www.krajopad.cz/p/o-nas.html">O nás</a></li>
+  </ul></nav>
+</header>
+<main id="app"><p class="lead">Načítám fotky…</p></main>
+<footer class="site-footer"><span>© Krajopád – Kuccy, oLeAv, Phil a přátelé · fotky z cest 1998–2012</span><a href="https://www.krajopad.cz/">← zpět na blog</a></footer>
+</div></div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Fotografie">
+  <div class="lb-stage">
+    <button class="close" aria-label="Zavřít">×</button>
+    <button class="prev" aria-label="Předchozí">‹</button>
+    <img id="lb-img" alt="">
+    <button class="next" aria-label="Další">›</button>
+  </div>
+  <div class="lb-meta" id="lb-meta"></div>
+</div>
+
+<script>
+(function(){
+var D, byC = {}, app = document.getElementById('app');
+var slug = function(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');};
+var esc = function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+var fmt = function(d){var m=d.split('-');return (+m[2])+'. '+(+m[1])+'. '+m[0];};
+var plural = function(n){return n+' '+(n==1?'fotka':(n>=2&&n<=4?'fotky':'fotek'));};
+var urls = {}, feedState = 0, feedWait = [];
+
+fetch('data.json').then(function(r){return r.json();}).then(function(d){
+  D = d;
+  D.photos.forEach(function(p,i){p.i=i;p.z.forEach(function(z){(byC[z]=byC[z]||[]).push(p);});});
+  window.addEventListener('hashchange', route); route();
+}).catch(function(){app.innerHTML='<p class="lead">Fotky se nepodařilo načíst.</p>';});
+
+function route(){
+  closeLb(true);
+  var h = decodeURIComponent(location.hash.slice(1));
+  var c = Object.keys(byC).filter(function(k){return slug(k)===h;})[0];
+  if (c) country(c); else home();
+  window.scrollTo(0,0);
+}
+
+function cover(list){
+  // fotka na šířku z půlky seznamu, pokud ji známe
+  var land = list.filter(function(p){return p.w>p.h;});
+  var pool = land.length ? land : list;
+  return pool[Math.floor(pool.length/3)];
+}
+
+function home(){
+  document.title = 'Galerie | Krajopád';
+  var total = D.photos.length, h = '<header class="page-header"><h1>Galerie podle zemí</h1><p class="lead">'+plural(total)+' z '+Object.keys(byC).length+' zemí, ke každé fotce odkaz na den v deníku.</p></header>';
+  Object.keys(D.cont).forEach(function(k){
+    var cs = D.cont[k].filter(function(c){return byC[c];}).sort(function(a,b){return byC[b].length-byC[a].length;});
+    if (!cs.length) return;
+    h += '<h2>'+esc(k)+'</h2><div class="cards">';
+    cs.forEach(function(c){var p=cover(byC[c]);
+      h += '<a class="card" href="#'+slug(c)+'"><span class="img"><img loading="lazy" src="'+esc(p.t)+'" alt=""></span><span class="name">'+esc(c)+'</span><span class="n">'+plural(byC[c].length)+'</span></a>';});
+    h += '</div>';
+  });
+  app.innerHTML = h;
+}
+
+var cur = [];
+function country(c){
+  document.title = c+' – galerie | Krajopád';
+  var list = byC[c].slice().sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:a.i-b.i;});
+  cur = list;
+  // seskupit podle článku (dne)
+  var h = '<header class="page-header"><div class="crumbs"><a href="#">Galerie</a> › '+esc(contOf(c))+'</div><h1>'+esc(c)+'</h1><p class="lead">'+plural(list.length)+'</p></header><div class="groups">';
+  var last = null;
+  list.forEach(function(p,i){
+    var key = p.d+'|'+p.pt;
+    if (key!==last){ if(last!==null) h+='</div>'; last=key;
+      h += '<h3><a href="'+esc(postUrl(p))+'" data-i="'+i+'" class="plink">'+esc(p.pt)+'</a> <small>· '+fmt(p.d)+'</small></h3><div class="grid">'; }
+    h += '<a href="'+esc(p.f)+'" data-i="'+i+'" class="ph"><img loading="lazy" src="'+esc(p.t)+'" alt="'+esc(p.c)+'"></a>';
+  });
+  h += '</div></div>';
+  app.innerHTML = h;
+  app.querySelectorAll('a.ph').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();openLb(+a.dataset.i);});});
+  loadFeed(function(){app.querySelectorAll('a.plink').forEach(function(a){a.href=postUrl(cur[+a.dataset.i]);});});
+}
+function contOf(c){return Object.keys(D.cont).filter(function(k){return D.cont[k].indexOf(c)>=0;})[0]||'';}
+
+// odkazy na články: u starších jsou v datech, u ostatních je dohledáme ve feedu blogu
+function postUrl(p){ return p.u || urls[p.d+'|'+p.pt] || ('https://www.krajopad.cz/search?q='+encodeURIComponent('"'+p.pt+'"')); }
+function loadFeed(cb){
+  if (feedState===2) return cb();
+  feedWait.push(cb); if (feedState===1) return; feedState=1;
+  var start=1, got=0;
+  window.kpFeed = function(j){
+    var es = (j.feed.entry||[]);
+    es.forEach(function(e){var l=(e.link||[]).filter(function(x){return x.rel==='alternate';})[0];
+      if(l) urls[e.published.$t.slice(0,10)+'|'+e.title.$t]=l.href;});
+    var total = +j.feed.openSearch$totalResults.$t; got += es.length;
+    if (es.length && got<total){ start+=es.length; next(); } else { feedState=2; feedWait.splice(0).forEach(function(f){f();}); }
+  };
+  function next(){var s=document.createElement('script');s.src='https://www.krajopad.cz/feeds/posts/summary?alt=json-in-script&max-results=150&start-index='+start+'&callback=kpFeed';
+    s.onerror=function(){feedState=2;feedWait.splice(0).forEach(function(f){f();});};document.body.appendChild(s);}
+  next();
+}
+
+// lightbox
+var lb=document.getElementById('lb'), img=document.getElementById('lb-img'), meta=document.getElementById('lb-meta'), idx=0;
+function openLb(i){ idx=i; show(); lb.classList.add('open'); document.body.style.overflow='hidden'; }
+function closeLb(silent){ lb.classList.remove('open'); document.body.style.overflow=''; }
+function show(){
+  var p=cur[idx]; img.src=p.f; img.alt=p.c||p.pt;
+  meta.innerHTML=(p.c?'<span class="cap">'+esc(p.c)+'</span>':'')+fmt(p.d)+' · <a href="'+esc(postUrl(p))+'">'+esc(p.pt)+' – číst v deníku</a><span class="cnt">'+(idx+1)+' / '+cur.length+'</span>';
+  [idx-1,idx+1].forEach(function(j){if(cur[j]){var im=new Image();im.src=cur[j].f;}});
+}
+function step(n){ idx=(idx+n+cur.length)%cur.length; show(); }
+lb.querySelector('.prev').onclick=function(){step(-1);};
+lb.querySelector('.next').onclick=function(){step(1);};
+lb.querySelector('.close').onclick=function(){closeLb();};
+lb.addEventListener('click',function(e){if(e.target.classList.contains('lb-stage'))closeLb();});
+document.addEventListener('keydown',function(e){ if(!lb.classList.contains('open'))return;
+  if(e.key==='ArrowLeft')step(-1); else if(e.key==='ArrowRight')step(1); else if(e.key==='Escape')closeLb(); });
+var tx=null; lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
+lb.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)step(dx<0?1:-1);tx=null;});
+})();
+</script>
+</body>
+</html>
