@@ -21,7 +21,13 @@ a:hover{color:#686868}
 .site-description{color:#686868;font-size:.8125rem;margin:.4em 0 0}
 .main-navigation ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 1.6em}
 .main-navigation a{display:block;color:#1a1a1a;font-size:1.0625rem;padding:.6em 0}
-.main-navigation a:hover,.main-navigation a.current{color:#007acc}
+.main-navigation a:hover,.main-navigation a.current,.main-navigation li:focus-within>a{color:#007acc}
+.main-navigation li{position:relative}
+.main-navigation .has-sub>a:after{content:"\25BE";font-size:.75em;margin-left:.35em;color:#686868}
+.main-navigation .sub-menu{display:none;position:absolute;right:-1em;top:100%;z-index:20;background:#fff;border:1px solid #d1d1d1;min-width:21em;padding:.5em 0;box-shadow:0 6px 18px rgba(0,0,0,.08);flex-direction:column;gap:0}
+.main-navigation li:hover>.sub-menu,.main-navigation li:focus-within>.sub-menu{display:flex}
+.main-navigation .sub-menu a{font-size:.875rem;padding:.55em 1.2em;white-space:nowrap}
+.main-navigation .sub-menu a span{color:#686868;font-size:.75rem;margin-left:.5em}
 .page-header{border-top:4px solid #1a1a1a;padding-top:1.75em;margin:0 0 2.5em}
 h1{font-size:2.2rem;line-height:1.2;margin:0}
 .lead{color:#686868;font-size:.95rem;margin:.6em 0 0}
@@ -63,6 +69,10 @@ h2{font-size:1rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
 @media (max-width:600px){
   .site{margin:0}
   .site-header{padding:2em 0 1.5em}
+  .main-navigation ul{gap:0 1.1em}
+  .main-navigation .hide-mobile{display:none}
+  .main-navigation .sub-menu{left:0;right:auto;min-width:16em}
+  .main-navigation .sub-menu a{white-space:normal}
   h1{font-size:1.6rem}
   .cards{grid-template-columns:repeat(2,1fr);gap:1em}
   .grid{grid-template-columns:repeat(3,1fr);gap:3px}
@@ -78,11 +88,24 @@ h2{font-size:1rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
     <p class="site-title"><a href="https://www.krajopad.cz/">Krajopád</a></p>
     <p class="site-description">Deníky a fotky z cest až na krajopád s batohem na zádech.</p>
   </div>
-  <nav class="main-navigation"><ul>
+  <nav class="main-navigation" aria-label="Hlavní menu"><ul>
     <li><a href="https://www.krajopad.cz/">Domů</a></li>
+    <li class="has-sub"><a href="#" tabindex="0" onclick="return false">Cesty</a>
+      <ul class="sub-menu">
+        <li><a href="https://www.krajopad.cz/search/label/report%C3%A1%C5%BE">Reportáže <span>2010–12</span></a></li>
+        <li><a href="https://www.krajopad.cz/2009/04/lima-sandboard-v-huacachine.html">Peru <span>2009</span></a></li>
+        <li><a href="https://www.krajopad.cz/2007/03/derby-na-maracana.html">Brazílie <span>2007</span></a></li>
+        <li><a href="https://www.krajopad.cz/2005/10/mrznu-v-ciudad-bolivar.html">Venezuela <span>2005</span></a></li>
+        <li><a href="https://www.krajopad.cz/2002/08/boeingem-do-moskvicky_6.html">Od Kremelské hvězdy pod Jižní kříž <span>2002–03</span></a></li>
+        <li><a href="https://www.krajopad.cz/2001/08/profesori-umeni-z-cambridge_1.html">Maroko <span>2001</span></a></li>
+        <li><a href="https://www.krajopad.cz/2000/07/zacatek-pozemni-cesty-do-indie.html">Cesta do Indie <span>2000</span></a></li>
+        <li><a href="https://www.krajopad.cz/1999/07/praha-bukurest-za-6usd.html">Blízký východ <span>1999</span></a></li>
+        <li><a href="https://www.krajopad.cz/1998/08/autostopem-do-budapesti.html">Rumunsko <span>1998</span></a></li>
+      </ul>
+    </li>
     <li><a href="./" class="current">Galerie</a></li>
     <li><a href="https://www.krajopad.cz/search/label/maily%20z%20cest">Maily z cest</a></li>
-    <li><a href="https://www.krajopad.cz/p/o-nas.html">O nás</a></li>
+    <li class="hide-mobile"><a href="https://www.krajopad.cz/p/o-nas.html">O nás</a></li>
   </ul></nav>
 </header>
 <main id="app"><p class="lead">Načítám fotky…</p></main>
